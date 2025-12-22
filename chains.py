@@ -1,6 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_openai import ChatOpenAI
 
+#act as critique
 reflection_prompt = ChatPromptTemplate.from_messages(
     [
         (
@@ -12,6 +13,7 @@ reflection_prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
+#revise the tweet until its perfect
 generation_prompt = ChatPromptTemplate.from_messages(
     [
         (

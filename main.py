@@ -6,41 +6,50 @@ load_dotenv()
 
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.graph import END, StateGraph
+#StateGraph - standard graph type
 from langgraph.graph.message import add_messages
+# new messages are appended
 
 from chains import generate_chain, reflect_chain
 
-
+#type for state Messages
 class MessageGraph(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
 
-
+#nodes
 REFLECT = "reflect"
 GENERATE = "generate"
 
 
 def generation_node(state: MessageGraph):
+    #generate a tweet
     return {"messages": [generate_chain.invoke({"messages": state["messages"]})]}
 
 
 def reflection_node(state: MessageGraph):
     res = reflect_chain.invoke({"messages": state["messages"]})
+    #get critique of tweet
+    #cast AI message to human message, critique is going to llm as human message
     return {"messages": [HumanMessage(content=res.content)]}
 
-
+#build graph
 builder = StateGraph(state_schema=MessageGraph)
 builder.add_node(GENERATE, generation_node)
 builder.add_node(REFLECT, reflection_node)
 builder.set_entry_point(GENERATE)
 
-
+#conditional edge
 def should_continue(state: MessageGraph):
     if len(state["messages"]) > 6:
+        #after 6 times its criticised , it will end
         return END
     return REFLECT
 
-
-builder.add_conditional_edges(GENERATE, should_continue)
+#add edges
+#generate-> should continue
+#reflect -> generate
+builder.add_conditional_edges(GENERATE, should_continue, path_map={END:END, REFLECT:REFLECT})
+#non conditional edge
 builder.add_edge(REFLECT, GENERATE)
 
 graph = builder.compile()
