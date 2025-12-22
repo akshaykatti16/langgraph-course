@@ -7,10 +7,12 @@ from chains import revisor, first_responder
 from tool_executor import execute_tools
 
 MAX_ITERATIONS = 2
+#nodes
 builder = MessageGraph()
 builder.add_node("draft", first_responder)
 builder.add_node("execute_tools", execute_tools)
 builder.add_node("revise", revisor)
+#edges
 builder.add_edge("draft", "execute_tools")
 builder.add_edge("execute_tools", "revise")
 
@@ -28,7 +30,7 @@ builder.set_entry_point("draft")
 graph = builder.compile()
 
 print(graph.get_graph().draw_mermaid())
-
+graph.get_graph().print_ascii()
 
 res = graph.invoke(
     "Write about AI-Powered SOC / autonomous soc  problem domain, list startups that do that and raised capital."

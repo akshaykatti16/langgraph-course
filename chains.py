@@ -18,6 +18,7 @@ llm = ChatOpenAI(model="o4-mini")
 parser = JsonOutputToolsParser(return_id=True)
 parser_pydantic = PydanticToolsParser(tools=[AnswerQuestion])
 
+
 actor_prompt_template = ChatPromptTemplate.from_messages(
     [
         (
@@ -41,6 +42,7 @@ first_responder_prompt_template = actor_prompt_template.partial(
     first_instruction="Provide a detailed ~250 word answer."
 )
 
+#first node -actor node
 first_responder = first_responder_prompt_template | llm.bind_tools(
     tools=[AnswerQuestion], tool_choice="AnswerQuestion"
 )
