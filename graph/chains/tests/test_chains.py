@@ -1,3 +1,6 @@
+# def test_foo() -> None:
+#     assert 1 == 1
+
 from pprint import pprint
 
 from dotenv import load_dotenv
@@ -38,14 +41,14 @@ def test_retrival_grader_answer_no() -> None:
 
 
 def test_generation_chain() -> None:
-    question = "agent memory"
+    question = "Mckinsey corporation"
     docs = retriever.invoke(question)
     generation = generation_chain.invoke({"context": docs, "question": question})
     pprint(generation)
 
 
 def test_hallucination_grader_answer_yes() -> None:
-    question = "agent memory"
+    question = "vector"
     docs = retriever.invoke(question)
 
     generation = generation_chain.invoke({"context": docs, "question": question})
@@ -56,7 +59,7 @@ def test_hallucination_grader_answer_yes() -> None:
 
 
 def test_hallucination_grader_answer_no() -> None:
-    question = "agent memory"
+    question = "tool calling"
     docs = retriever.invoke(question)
 
     res: GradeHallucinations = hallucination_grader.invoke(

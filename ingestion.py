@@ -1,5 +1,5 @@
 from dotenv import load_dotenv
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
 from langchain_community.document_loaders import WebBaseLoader
 from langchain_openai import OpenAIEmbeddings
@@ -24,6 +24,7 @@ doc_splits = text_splitter.split_documents(docs_list)
 #     documents=doc_splits,
 #     collection_name="rag-chroma",
 #     embedding=OpenAIEmbeddings(),
+#persist to local disk
 #     persist_directory="./.chroma",
 # )
 

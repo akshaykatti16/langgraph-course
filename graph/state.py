@@ -14,5 +14,6 @@ class GraphState(TypedDict):
 
     question: str
     generation: str
+    #web serach or not
     web_search: bool
     documents: List[str]
